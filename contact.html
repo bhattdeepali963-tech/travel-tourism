@@ -1,23 +1,29 @@
- <!DOCTYPE html>
-<html lang="en" ng-app="travelApp">
+
+<!DOCTYPE html>
+<html lang="en" ng-app="contactApp">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Contact Us</title>
+    <title>TravelVista - Contact Us</title>
 
     <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
 
     <style>
-        body {
+        * {
             margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
             font-family: Arial, sans-serif;
-            background: #f5f1eb;
+            background: #f4f8fb;
+            color: #333;
         }
 
         nav {
-            background: #6b4f3a;
+            background: #123b5d;
             padding: 18px;
             text-align: center;
         }
@@ -25,61 +31,111 @@
         nav a {
             color: white;
             text-decoration: none;
-            margin: 20px;
-            font-size: 18px;
+            margin: 0 15px;
+            font-weight: bold;
         }
 
-        .contact {
-            width: 420px;
-            max-width: 85%;
-            margin: 50px auto;
-            background: white;
+        header {
+            background: linear-gradient(120deg, #087e8b, #123b5d);
+            color: white;
+            text-align: center;
+            padding: 45px 20px;
+        }
+
+        header h1 {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 35px auto;
             padding: 30px;
-            border-radius: 15px;
-            box-shadow: 0 5px 15px #aaa;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px #00000018;
         }
 
-        h1 {
+        .container h2 {
             text-align: center;
-            color: #3d2b1f;
-        }
-
-        .info {
-            text-align: center;
-            color: #666;
+            color: #123b5d;
             margin-bottom: 25px;
         }
 
-        input,
-        textarea {
+        label {
+            display: block;
+            margin: 15px 0 7px;
+            font-weight: bold;
+        }
+
+        input, textarea {
             width: 100%;
             padding: 12px;
-            margin: 8px 0 15px;
-            border: 1px solid #ccc;
-            border-radius: 5px;
-            box-sizing: border-box;
+            border: 1px solid #bbb;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        input:focus, textarea:focus {
+            outline: 2px solid #087e8b;
+            border-color: #087e8b;
         }
 
         button {
             width: 100%;
             padding: 13px;
-            background: #6b4f3a;
+            margin-top: 20px;
+            background: #087e8b;
             color: white;
             border: none;
-            border-radius: 5px;
-            cursor: pointer;
+            border-radius: 6px;
             font-size: 16px;
+            cursor: pointer;
         }
 
         button:hover {
-            background: #4d3829;
+            background: #123b5d;
         }
 
         .success {
-            color: green;
+            color: #087e3f;
             text-align: center;
-            margin-top: 20px;
-            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        .error {
+            color: #c0392b;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        footer {
+            background: #123b5d;
+            color: white;
+            text-align: center;
+            padding: 18px;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 600px) {
+            nav a {
+                display: inline-block;
+                margin: 7px;
+            }
+
+            header h1 {
+                font-size: 28px;
+            }
+
+            .container {
+                margin: 20px;
+                padding: 20px;
+            }
         }
     </style>
 </head>
@@ -93,61 +149,102 @@
         <a href="contact.html">Contact</a>
     </nav>
 
-    <div class="contact">
+    <header>
+        <h1>Contact Us</h1>
+        <p>We would love to hear from you!</p>
+    </header>
 
-        <h1>Contact Us 📩</h1>
+    <div class="container">
 
-        <p class="info">
-            Have a question? Send us a message!
-        </p>
+        <h2>Send Us a Message</h2>
 
-        <form ng-submit="submitForm()">
+        <form name="contactForm" ng-submit="submitForm()" novalidate>
 
+            <label>Your Name</label>
             <input type="text"
-                   placeholder="Your Name"
-                   ng-model="user.name"
+                   name="userName"
+                   ng-model="formData.name"
+                   placeholder="Enter your name"
                    required>
 
+            <p class="error"
+               ng-if="contactForm.userName.$touched && contactForm.userName.$invalid">
+                Please enter your name.
+            </p>
+
+            <label>Email Address</label>
             <input type="email"
-                   placeholder="Your Email"
-                   ng-model="user.email"
+                   name="userEmail"
+                   ng-model="formData.email"
+                   placeholder="Enter your email"
                    required>
 
-            <textarea rows="5"
-                      placeholder="Your Message"
-                      ng-model="user.message"
+            <p class="error"
+               ng-if="contactForm.userEmail.$touched && contactForm.userEmail.$invalid">
+                Please enter a valid email address.
+            </p>
+
+            <label>Subject</label>
+            <input type="text"
+                   name="subject"
+                   ng-model="formData.subject"
+                   placeholder="Enter subject"
+                   required>
+
+            <p class="error"
+               ng-if="contactForm.subject.$touched && contactForm.subject.$invalid">
+                Please enter a subject.
+            </p>
+
+            <label>Message</label>
+            <textarea name="message"
+                      ng-model="formData.message"
+                      placeholder="Write your message"
                       required></textarea>
 
-            <button type="submit">
-                Send Message
-            </button>
+            <p class="error"
+               ng-if="contactForm.message.$touched && contactForm.message.$invalid">
+                Please enter your message.
+            </p>
+
+            <button type="submit">Send Message</button>
+
+            <p class="success" ng-if="successMessage">
+                {{successMessage}}
+            </p>
 
         </form>
 
-        <p class="success" ng-if="submitted">
-            ✅ Thank you {{user.name}}! Your message has been submitted.
-        </p>
-
     </div>
 
-    <script>
+    <footer>
+        <p>© 2026 TravelVista | Explore the World with Us</p>
+    </footer>
 
-        var app = angular.module("travelApp", []);
+    <script>
+        var app = angular.module("contactApp", []);
 
         app.controller("ContactController", function($scope) {
 
-            $scope.user = {};
-
-            $scope.submitted = false;
+            $scope.formData = {};
 
             $scope.submitForm = function() {
-                $scope.submitted = true;
+
+                if ($scope.contactForm.$valid) {
+
+                    $scope.successMessage =
+                        "Thank you! Your form has been submitted successfully.";
+
+                    $scope.formData = {};
+                    $scope.contactForm.$setPristine();
+                    $scope.contactForm.$setUntouched();
+
+                }
+
             };
 
         });
-
     </script>
 
 </body>
-
 </html>
