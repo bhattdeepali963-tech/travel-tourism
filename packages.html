@@ -1,23 +1,28 @@
- <!DOCTYPE html>
-<html lang="en" ng-app="travelApp">
 
+<!DOCTYPE html>
+<html lang="en" ng-app="packageApp">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Travel Packages</title>
+    <title>TravelVista - Tour Packages</title>
 
     <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
 
     <style>
-        body {
+        * {
             margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
             font-family: Arial, sans-serif;
-            background: #f5f1eb;
+            background: #f4f8fb;
+            color: #333;
         }
 
         nav {
-            background: #6b4f3a;
+            background: #123b5d;
             padding: 18px;
             text-align: center;
         }
@@ -25,64 +30,110 @@
         nav a {
             color: white;
             text-decoration: none;
-            margin: 20px;
-            font-size: 18px;
+            margin: 0 15px;
+            font-weight: bold;
         }
 
-        h1 {
+        header {
+            background: linear-gradient(120deg, #087e8b, #123b5d);
+            color: white;
             text-align: center;
-            color: #3d2b1f;
-            margin: 35px 0 10px;
+            padding: 55px 20px;
         }
 
-        .subtitle {
-            text-align: center;
-            color: #666;
-            margin-bottom: 30px;
+        header h1 {
+            font-size: 38px;
+            margin-bottom: 12px;
         }
 
         .container {
-            display: flex;
-            justify-content: center;
+            max-width: 1100px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .search {
+            display: block;
+            width: 100%;
+            max-width: 450px;
+            padding: 13px;
+            margin: 0 auto 30px;
+            border: 1px solid #bbb;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        .packages {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
             gap: 25px;
-            flex-wrap: wrap;
         }
 
         .card {
             background: white;
-            width: 280px;
-            padding: 25px;
-            text-align: center;
             border-radius: 12px;
-            box-shadow: 0 4px 12px #aaa;
+            overflow: hidden;
+            box-shadow: 0 4px 12px #00000018;
             transition: 0.3s;
         }
 
         .card:hover {
-            transform: translateY(-8px);
+            transform: translateY(-6px);
         }
 
-        .icon {
-            font-size: 45px;
+        .card img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+        }
+
+        .details {
+            padding: 20px;
+        }
+
+        .details h2 {
+            color: #123b5d;
+            margin-bottom: 10px;
         }
 
         .price {
-            font-size: 24px;
+            color: #087e8b;
+            font-size: 20px;
             font-weight: bold;
-            color: #6b4f3a;
+            margin: 12px 0;
         }
 
-        button {
-            background: #6b4f3a;
+        .btn {
+            display: inline-block;
+            background: #087e8b;
             color: white;
-            border: none;
-            padding: 12px 25px;
-            border-radius: 5px;
-            cursor: pointer;
+            padding: 10px 18px;
+            text-decoration: none;
+            border-radius: 6px;
+            margin-top: 10px;
         }
 
-        button:hover {
-            background: #4d3829;
+        .btn:hover {
+            background: #123b5d;
+        }
+
+        footer {
+            background: #123b5d;
+            color: white;
+            text-align: center;
+            padding: 18px;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 600px) {
+            nav a {
+                display: inline-block;
+                margin: 7px;
+            }
+
+            header h1 {
+                font-size: 28px;
+            }
         }
     </style>
 </head>
@@ -96,79 +147,84 @@
         <a href="contact.html">Contact</a>
     </nav>
 
-    <h1>Explore Our Travel Packages ✈️</h1>
-
-    <p class="subtitle">
-        Choose your perfect trip and start your journey!
-    </p>
+    <header>
+        <h1>Our Travel Packages</h1>
+        <p>Choose your perfect holiday package with TravelVista</p>
+    </header>
 
     <div class="container">
 
-        <div class="card" ng-repeat="package in packages">
+        <input class="search"
+               type="text"
+               ng-model="searchText"
+               placeholder="Search packages...">
 
-            <div class="icon">{{package.icon}}</div>
+        <div class="packages">
 
-            <h2>{{package.name}}</h2>
+            <div class="card"
+                 ng-repeat="package in packages | filter:searchText">
 
-            <p>{{package.days}}</p>
+                <img ng-src="{{package.image}}" alt="{{package.name}}">
 
-            <p>{{package.details}}</p>
+                <div class="details">
+                    <h2>{{package.name}}</h2>
+                    <p>{{package.description}}</p>
+                    <p><strong>Duration:</strong> {{package.duration}}</p>
+                    <p class="price">{{package.price}}</p>
+                    <a href="contact.html" class="btn">Enquire Now</a>
+                </div>
 
-            <p class="price">{{package.price}}</p>
-
-            <button ng-click="bookPackage(package)">
-                Book Now
-            </button>
+            </div>
 
         </div>
 
+        <p ng-if="(packages | filter:searchText).length === 0"
+           style="text-align:center; margin-top:25px;">
+            No packages found.
+        </p>
+
     </div>
 
-    <script>
+    <footer>
+        <p>© 2026 TravelVista | Explore the World with Us</p>
+    </footer>
 
-        var app = angular.module("travelApp", []);
+    <script>
+        var app = angular.module("packageApp", []);
 
         app.controller("PackageController", function($scope) {
-
             $scope.packages = [
-
                 {
-                    icon: "🏖️",
-                    name: "Goa Trip",
-                    days: "3 Days / 2 Nights",
-                    details: "Beach, sunset and water activities",
-                    price: "₹8,999"
+                    name: "Manali Adventure",
+                    description: "Enjoy mountains, snowfall and adventure activities.",
+                    duration: "5 Days / 4 Nights",
+                    price: "₹8,999",
+                    image: "https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?w=600"
                 },
-
                 {
-                    icon: "🏔️",
-                    name: "Manali Trip",
-                    days: "5 Days / 4 Nights",
-                    details: "Mountains, snow and adventure",
-                    price: "₹12,999"
+                    name: "Goa Beach Holiday",
+                    description: "Enjoy beautiful beaches and peaceful sunsets.",
+                    duration: "4 Days / 3 Nights",
+                    price: "₹7,499",
+                    image: "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?w=600"
                 },
-
                 {
-                    icon: "🏰",
-                    name: "Jaipur Trip",
-                    days: "3 Days / 2 Nights",
-                    details: "Forts, palaces and royal culture",
-                    price: "₹7,999"
+                    name: "Jaipur Heritage Tour",
+                    description: "Explore forts, palaces and rich culture.",
+                    duration: "3 Days / 2 Nights",
+                    price: "₹5,999",
+                    image: "https://images.unsplash.com/photo-1599661046827-dacff0c0f09a?w=600"
+                },
+                {
+                    name: "Kerala Nature Tour",
+                    description: "Experience green landscapes and beautiful backwaters.",
+                    duration: "6 Days / 5 Nights",
+                    price: "₹10,999",
+                    image: "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?w=600"
                 }
-
             ];
-
-            $scope.bookPackage = function(package) {
-
-                window.location.href="contact.html"
-                ;
-
-            };
-
         });
-
     </script>
 
 </body>
-
 </html>
