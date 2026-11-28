@@ -1,26 +1,29 @@
- <!DOCTYPE html>
+
+<!DOCTYPE html>
 <html lang="en" ng-app="travelApp">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Travel & Tourism website</title>
+    <title>TravelVista | Explore The World</title>
 
     <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
 
     <style>
         * {
             box-sizing: border-box;
+            margin: 0;
+            padding: 0;
         }
 
         body {
-            margin: 0;
             font-family: Arial, sans-serif;
             background: #f5f1eb;
             color: #3d2b1f;
         }
 
+        /* Navigation */
         nav {
             background: #5b4030;
             padding: 18px;
@@ -30,8 +33,8 @@
         nav a {
             color: white;
             text-decoration: none;
-            margin: 20px;
-            font-size: 18px;
+            margin: 15px;
+            font-size: 17px;
             font-weight: bold;
         }
 
@@ -39,12 +42,14 @@
             color: #ffd9a0;
         }
 
+        /* Hero Section */
         .hero {
             min-height: 520px;
             padding: 110px 20px;
             text-align: center;
             background:
-                linear-gradient(rgba(60, 40, 25, 0.45), rgba(60, 40, 25, 0.45)),
+                linear-gradient(rgba(40, 30, 20, 0.5),
+                rgba(40, 30, 20, 0.5)),
                 url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee")
                 center/cover;
             color: white;
@@ -52,13 +57,14 @@
 
         .hero h1 {
             font-size: 55px;
-            margin: 10px;
+            margin-bottom: 20px;
         }
 
         .hero p {
-            font-size: 21px;
+            font-size: 20px;
             max-width: 650px;
             margin: 20px auto;
+            line-height: 1.6;
         }
 
         .btn {
@@ -70,21 +76,26 @@
             font-size: 17px;
             font-weight: bold;
             cursor: pointer;
+            transition: 0.3s;
         }
 
         .btn:hover {
+            background: #ffd9a0;
             transform: scale(1.05);
         }
 
+        /* Common Sections */
         .section {
-            padding: 45px 20px;
+            padding: 55px 20px;
             text-align: center;
         }
 
         .section h2 {
             font-size: 32px;
+            margin-bottom: 30px;
         }
 
+        /* Cards */
         .cards {
             display: flex;
             justify-content: center;
@@ -107,19 +118,76 @@
 
         .icon {
             font-size: 45px;
+            margin-bottom: 12px;
         }
 
+        .card h3 {
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            line-height: 1.5;
+        }
+
+        /* Footer */
         footer {
             background: #5b4030;
             color: white;
             text-align: center;
             padding: 25px;
         }
+
+        /* Mobile Responsive Design */
+        @media (max-width: 768px) {
+
+            nav {
+                padding: 12px 5px;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 8px;
+                font-size: 14px;
+            }
+
+            .hero {
+                min-height: 400px;
+                padding: 90px 15px;
+            }
+
+            .hero h1 {
+                font-size: 34px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .section {
+                padding: 40px 15px;
+            }
+
+            .section h2 {
+                font-size: 26px;
+            }
+
+            .card {
+                width: 100%;
+                max-width: 320px;
+            }
+
+            .btn {
+                padding: 12px 22px;
+                font-size: 15px;
+            }
+        }
+
     </style>
 </head>
 
 <body ng-controller="HomeController">
 
+    <!-- Navigation -->
     <nav>
         <a href="index.html">Home</a>
         <a href="destinations.html">Destinations</a>
@@ -127,6 +195,7 @@
         <a href="contact.html">Contact</a>
     </nav>
 
+    <!-- Hero Section -->
     <section class="hero">
 
         <h1>{{title}}</h1>
@@ -139,6 +208,7 @@
 
     </section>
 
+    <!-- Why Choose Us -->
     <section class="section">
 
         <h2>Why Travel With Us?</h2>
@@ -148,27 +218,37 @@
             <div class="card">
                 <div class="icon">🌍</div>
                 <h3>Beautiful Destinations</h3>
-                <p>Explore amazing places and discover new experiences.</p>
+                <p>
+                    Explore amazing places and discover
+                    new experiences around the world.
+                </p>
             </div>
 
             <div class="card">
                 <div class="icon">💰</div>
-                <h3>Best Packages</h3>
-                <p>Choose affordable and exciting travel packages.</p>
+                <h3>Affordable Packages</h3>
+                <p>
+                    Choose affordable and exciting
+                    travel packages for your journey.
+                </p>
             </div>
 
             <div class="card">
                 <div class="icon">❤️</div>
                 <h3>Unforgettable Memories</h3>
-                <p>Make beautiful memories with every journey.</p>
+                <p>
+                    Make beautiful memories with
+                    every travel adventure.
+                </p>
             </div>
 
         </div>
 
     </section>
 
+    <!-- Footer -->
     <footer>
-        <p>© 2026 Travel & Tourism | Explore • Travel • Enjoy</p>
+        <p>© 2026 TravelVista | Explore • Travel • Enjoy</p>
     </footer>
 
     <script>
@@ -191,5 +271,4 @@
     </script>
 
 </body>
-
 </html>
