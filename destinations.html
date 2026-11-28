@@ -1,23 +1,30 @@
- <!DOCTYPE html>
-<html lang="en" ng-app="travelApp">
+
+<!DOCTYPE html>
+<html lang="en" ng-app="destinationApp">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Destinations</title>
+    <title>TravelVista | Destinations</title>
 
     <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
 
     <style>
-        body {
+        * {
+            box-sizing: border-box;
             margin: 0;
+            padding: 0;
+        }
+
+        body {
             font-family: Arial, sans-serif;
             background: #f5f1eb;
+            color: #3d2b1f;
         }
 
         nav {
-            background: #6b4f3a;
+            background: #5b4030;
             padding: 18px;
             text-align: center;
         }
@@ -25,35 +32,61 @@
         nav a {
             color: white;
             text-decoration: none;
-            margin: 20px;
-            font-size: 18px;
+            margin: 15px;
+            font-weight: bold;
         }
 
-        h1 {
-            text-align: center;
-            color: #3d2b1f;
-            margin: 35px 0 10px;
+        nav a:hover {
+            color: #ffd9a0;
         }
 
-        .subtitle {
+        header {
             text-align: center;
-            color: #666;
-            margin-bottom: 30px;
+            padding: 55px 20px;
+            background: #e8d5bd;
+        }
+
+        header h1 {
+            font-size: 38px;
+            margin-bottom: 12px;
+        }
+
+        header p {
+            font-size: 17px;
+        }
+
+        .search-box {
+            text-align: center;
+            padding: 30px 15px;
+        }
+
+        .search-box input {
+            width: 90%;
+            max-width: 450px;
+            padding: 14px;
+            border: 1px solid #aaa;
+            border-radius: 25px;
+            font-size: 16px;
+            outline: none;
         }
 
         .container {
+            padding: 30px 20px 50px;
+        }
+
+        .cards {
             display: flex;
             justify-content: center;
-            gap: 25px;
             flex-wrap: wrap;
+            gap: 25px;
         }
 
         .card {
             background: white;
             width: 280px;
-            border-radius: 12px;
+            border-radius: 15px;
             overflow: hidden;
-            box-shadow: 0 4px 12px #aaa;
+            box-shadow: 0 5px 15px #bbb;
             transition: 0.3s;
         }
 
@@ -63,34 +96,65 @@
 
         .card img {
             width: 100%;
-            height: 180px;
+            height: 190px;
             object-fit: cover;
         }
 
-        .content {
+        .card-content {
             padding: 20px;
         }
 
-        .content h2 {
-            color: #6b4f3a;
-            margin-top: 0;
+        .card-content h2 {
+            margin-bottom: 12px;
         }
 
-        .rating {
-            color: #d49a00;
+        .card-content p {
+            line-height: 1.5;
         }
 
-        button {
-            background: #6b4f3a;
+        .tag {
+            display: inline-block;
+            margin-top: 12px;
+            background: #f0b77a;
+            padding: 7px 13px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .no-result {
+            text-align: center;
+            padding: 30px;
+            font-size: 18px;
+        }
+
+        footer {
+            background: #5b4030;
             color: white;
-            border: none;
-            padding: 10px 18px;
-            border-radius: 5px;
-            cursor: pointer;
+            text-align: center;
+            padding: 25px;
         }
 
-        button:hover {
-            background: #4d3829;
+        @media(max-width: 768px) {
+
+            nav {
+                padding: 12px 5px;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 8px;
+                font-size: 14px;
+            }
+
+            header h1 {
+                font-size: 29px;
+            }
+
+            .card {
+                width: 100%;
+                max-width: 350px;
+            }
         }
     </style>
 </head>
@@ -104,80 +168,110 @@
         <a href="contact.html">Contact</a>
     </nav>
 
-    <h1>Explore Amazing Destinations 🌍</h1>
+    <header>
+        <h1>Explore Beautiful Destinations 🌍</h1>
+        <p>Discover amazing places and plan your next adventure.</p>
+    </header>
 
-    <p class="subtitle">
-        Discover beautiful places and create unforgettable memories.
-    </p>
+    <div class="search-box">
+        <input type="text"
+               ng-model="searchText"
+               placeholder="Search your destination...">
+    </div>
 
-    <div class="container">
+    <section class="container">
 
-        <div class="card" ng-repeat="place in destinations">
+        <div class="cards">
 
-            <img ng-src="{{place.image}}" alt="{{place.name}}">
+            <div class="card"
+                 ng-repeat="place in destinations | filter:searchText">
 
-            <div class="content">
+                <img ng-src="{{place.image}}" alt="{{place.name}}">
 
-                <h2>{{place.name}}</h2>
+                <div class="card-content">
 
-                <p>{{place.description}}</p>
+                    <h2>{{place.name}}</h2>
 
-                <p><b>Best Time:</b> {{place.bestTime}}</p>
+                    <p>{{place.description}}</p>
 
-                <p class="rating">★★★★★ {{place.rating}}</p>
+                    <span class="tag">{{place.category}}</span>
 
-                <button ng-click="explore(place)">
-                    Explore
-                </button>
+                </div>
 
             </div>
 
         </div>
 
-    </div>
+        <div class="no-result"
+             ng-if="(destinations | filter:searchText).length === 0">
+
+            No destination found. Try another search.
+
+        </div>
+
+    </section>
+
+    <footer>
+        <p>© 2026 TravelVista | Explore • Travel • Enjoy</p>
+    </footer>
 
     <script>
 
-        var app = angular.module("travelApp", []);
+        var app = angular.module("destinationApp", []);
 
         app.controller("DestinationController", function($scope) {
+
+            $scope.searchText = "";
 
             $scope.destinations = [
 
                 {
-                    name: "Goa 🏖️",
-                    description: "Enjoy beautiful beaches, sunsets and exciting water activities.",
-                    bestTime: "November - February",
-                    rating: "4.8/5",
-                    image: "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2"
+                    name: "Manali",
+                    description: "Enjoy beautiful mountains, snow and peaceful nature.",
+                    category: "Mountain",
+                    image: "https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?w=600"
                 },
 
                 {
-                    name: "Manali 🏔️",
-                    description: "Experience snow-covered mountains, nature and thrilling adventures.",
-                    bestTime: "October - June",
-                    rating: "4.7/5",
-                    image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4"
+                    name: "Goa",
+                    description: "Experience beautiful beaches and amazing sunsets.",
+                    category: "Beach",
+                    image: "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?w=600"
                 },
 
                 {
-                    name: "Jaipur 🕌",
-                    description: "Explore royal palaces, forts, traditional culture and delicious food.",
-                    bestTime: "October - March",
-                    rating: "4.6/5",
-                    image: "https://images.unsplash.com/photo-1477587458883-47145ed94245"
+                    name: "Jaipur",
+                    description: "Explore royal palaces, forts and Indian culture.",
+                    category: "Historical",
+                    image: "https://images.unsplash.com/photo-1599661046827-dacff0c0f09a?w=600"
+                },
+
+                {
+                    name: "Kerala",
+                    description: "Discover green landscapes and peaceful backwaters.",
+                    category: "Nature",
+                    image: "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?w=600"
+                },
+
+                {
+                    name: "Agra",
+                    description: "Visit the world-famous Taj Mahal.",
+                    category: "Historical",
+                    image: "https://images.unsplash.com/photo-1564507592333-c60657eea523?w=600"
+                },
+
+                {
+                    name: "Varanasi",
+                    description: "Experience the culture and heritage of India.",
+                    category: "Cultural",
+                    image: "https://images.unsplash.com/photo-1561361513-2d000a50f0dc?w=600"
                 }
 
             ];
-
-            $scope.explore = function(place) {
-    window.location.href = "packages.html";
-};
 
         });
 
     </script>
 
 </body>
-
 </html>
